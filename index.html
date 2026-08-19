@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#2b160d" />
+    <meta name="description" content="Build your own box of handmade brownies, blondies and cookies from Baked by Rey." />
+    <title>Baked by Rey — Build your box</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script type="module" src="./src/ui/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Baked by Rey, home">
+        <span>Baked by</span><strong>Rey</strong>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#menu">Menu</a>
+        <a href="#build">Build your box</a>
+      </nav>
+      <a class="header-order" href="#build">Order now</a>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-label="Baked by Rey handmade brownies, blondies and cookies">
+        <img src="./img/hero.png" alt="A colorful selection of handmade brownies, blondies and cookies from Baked by Rey" fetchpriority="high" />
+        <a class="hero-cta" href="#build">Build your box <span aria-hidden="true">→</span></a>
+      </section>
+
+      <section class="intro section-shell" id="menu">
+        <p class="eyebrow">Made to make your day</p>
+        <div class="section-heading">
+          <h1>Pick your favorites.</h1>
+          <p>Eleven irresistible bakes. One box made exactly your way.</p>
+        </div>
+        <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="builder" id="build">
+        <div class="builder-shell section-shell">
+          <div class="builder-copy">
+            <p class="eyebrow eyebrow-light">Your box, your rules</p>
+            <h2>Build your box.</h2>
+            <p>Choose 6 or 8 pieces, then mix and match any favorites from the menu.</p>
+            <div class="size-picker" role="radiogroup" aria-label="Choose a box size">
+              <button class="size-option" type="button" role="radio" data-size="6">
+                <span><strong>6</strong> pieces</span><small id="price-6"></small>
+              </button>
+              <button class="size-option" type="button" role="radio" data-size="8">
+                <span><strong>8</strong> pieces</span><small id="price-8"></small>
+              </button>
+            </div>
+            <div class="progress-copy">
+              <span id="progress-text">0 of 6 selected</span>
+              <span id="progress-hint">Choose 6 treats</span>
+            </div>
+            <div class="progress-track" aria-hidden="true"><span id="progress-fill"></span></div>
+          </div>
+          <div class="box-visual">
+            <img src="./img/box.jpeg" alt="Baked by Rey kraft presentation box for 6 or 8 pieces" loading="lazy" />
+            <span class="box-badge">One box<br /><strong>6 or 8 pieces</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="promise section-shell">
+        <p class="eyebrow">Small batch, big feeling</p>
+        <h2>Baked better.<br /><em>Shared with love.</em></h2>
+        <a class="whatsapp-link" href="https://wa.me/17867648229" target="_blank" rel="noopener">Chat with us on WhatsApp <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wordmark wordmark-footer"><span>Baked by</span><strong>Rey</strong></div>
+      <p>Brownies · Blondies · Brookies · Cookies</p>
+      <a href="tel:+17867648229">786 764 8229</a>
+      <p class="copyright">© <span id="year"></span> Baked by Rey</p>
+    </footer>
+
+    <div class="mobile-cart" id="mobile-cart" hidden>
+      <button type="button" id="mobile-cart-button">
+        <span><strong id="mobile-count">0 of 6</strong><small id="mobile-hint">Choose your treats</small></span>
+        <span id="mobile-action">View box →</span>
+      </button>
+    </div>
+
+    <dialog class="order-dialog" id="order-dialog">
+      <form method="dialog" class="dialog-card" id="order-form">
+        <button class="dialog-close" type="button" aria-label="Close order">×</button>
+        <p class="eyebrow">Almost yours</p>
+        <h2>Your box</h2>
+        <div id="order-summary" class="order-summary"></div>
+        <div class="order-total"><span>Total</span><strong id="order-total"></strong></div>
+        <label>Name<input id="customer-name" name="name" autocomplete="name" required placeholder="Your name" /></label>
+        <label>Pickup date<input id="pickup-date" name="date" type="date" required /></label>
+        <label>Notes <span>(optional)</span><textarea id="order-notes" name="notes" rows="3" placeholder="Time, flavors or anything we should know"></textarea></label>
+        <button class="place-order" id="place-order" value="default">Order on WhatsApp</button>
+        <p class="confirmation-note">Your order is confirmed once Baked by Rey replies.</p>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
