@@ -1,4 +1,4 @@
-export const BOX_SIZES = [6, 8];
+export const BOX_SIZES = [4, 6, 8];
 
 export function createCart(capacity = 6, items = {}) {
   if (!BOX_SIZES.includes(capacity)) throw new Error("Unsupported box size");

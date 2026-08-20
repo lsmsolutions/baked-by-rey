@@ -16,6 +16,8 @@ if (itemCount(cart) > cart.capacity) cart = createCart(6);
 const grid = document.querySelector("#product-grid");
 const dialog = document.querySelector("#order-dialog");
 const form = document.querySelector("#order-form");
+const pickupDate = document.querySelector("#pickup-date");
+const minimumPickupDate = getLocalDateAfter(2);
 
 function productCard(product) {
   const article = document.createElement("article");
@@ -67,6 +69,12 @@ document.querySelector(".dialog-close").addEventListener("click", () => dialog.c
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   if (!form.reportValidity()) return;
+  if (pickupDate.value < minimumPickupDate) {
+    pickupDate.setCustomValidity("Please choose a pickup date at least 2 days from today.");
+    pickupDate.reportValidity();
+    return;
+  }
+  pickupDate.setCustomValidity("");
   const customer = {
     name: document.querySelector("#customer-name").value.trim(),
     date: document.querySelector("#pickup-date").value,
@@ -132,8 +140,19 @@ function showToast(message) {
   toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2200);
 }
 
+document.querySelector("#price-4").textContent = money.format(products[0].price * 4);
 document.querySelector("#price-6").textContent = money.format(products[0].price * 6);
 document.querySelector("#price-8").textContent = money.format(products[0].price * 8);
-document.querySelector("#pickup-date").min = new Date().toISOString().slice(0, 10);
+pickupDate.min = minimumPickupDate;
+pickupDate.addEventListener("input", () => pickupDate.setCustomValidity(""));
 document.querySelector("#year").textContent = new Date().getFullYear();
 render();
+
+function getLocalDateAfter(days) {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}

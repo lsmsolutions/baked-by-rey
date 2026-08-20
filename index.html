@@ -13,6 +13,9 @@
     <script type="module" src="./src/ui/app.js"></script>
   </head>
   <body>
+    <div class="advance-notice" role="note">
+      Freshly baked to order. Please place your order at least 2 days before pickup.
+    </div>
     <header class="site-header">
       <a class="wordmark" href="#top" aria-label="Baked by Rey, home">
         <span>Baked by</span><strong>Rey</strong>
@@ -44,8 +47,12 @@
           <div class="builder-copy">
             <p class="eyebrow eyebrow-light">Your box, your rules</p>
             <h2>Build your box.</h2>
-            <p>Choose 6 or 8 pieces, then mix and match any favorites from the menu.</p>
+            <p>Choose 4, 6 or 8 pieces, then mix and match any favorites from the menu.</p>
+            <p class="builder-notice"><span aria-hidden="true">◷</span> Freshly baked to order. Please place your order at least 2 days before pickup.</p>
             <div class="size-picker" role="radiogroup" aria-label="Choose a box size">
+              <button class="size-option" type="button" role="radio" data-size="4">
+                <span><strong>4</strong> pieces</span><small id="price-4"></small>
+              </button>
               <button class="size-option" type="button" role="radio" data-size="6">
                 <span><strong>6</strong> pieces</span><small id="price-6"></small>
               </button>
@@ -61,7 +68,7 @@
           </div>
           <div class="box-visual">
             <img src="./img/box.jpeg" alt="Baked by Rey kraft presentation box for 6 or 8 pieces" loading="lazy" />
-            <span class="box-badge">One box<br /><strong>6 or 8 pieces</strong></span>
+            <span class="box-badge">Made your way<br /><strong>4, 6 or 8 pieces</strong></span>
           </div>
         </div>
       </section>
@@ -95,7 +102,7 @@
         <div id="order-summary" class="order-summary"></div>
         <div class="order-total"><span>Total</span><strong id="order-total"></strong></div>
         <label>Name<input id="customer-name" name="name" autocomplete="name" required placeholder="Your name" /></label>
-        <label>Pickup date<input id="pickup-date" name="date" type="date" required /></label>
+        <label>Pickup date<input id="pickup-date" name="date" type="date" required aria-describedby="pickup-help" /><small id="pickup-help" class="field-help">Please place your order at least 2 days before pickup.</small></label>
         <label>Notes <span>(optional)</span><textarea id="order-notes" name="notes" rows="3" placeholder="Time, flavors or anything we should know"></textarea></label>
         <button class="place-order" id="place-order" value="default">Order on WhatsApp</button>
         <p class="confirmation-note">Your order is confirmed once Baked by Rey replies.</p>
