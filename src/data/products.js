@@ -11,6 +11,9 @@ export const products = [
   { id: "stuffed-cookie", name: "Stuffed Cookie", price: 5, image: "Stuffed Cookie.png" },
   { id: "smores-brownie", name: "S’mores Brownie", price: 5, image: "S'mores Brownie.png" },
   { id: "birthday-blondie", name: "Birthday Blondie", price: 5, image: "Birthday Blondie.png" },
+  { id: "mm-brownie", name: "M&M Brownie", price: 5, image: "brownieChocoM&M.png" },
+  { id: "mm-brookie", name: "M&M Brookie", price: 5, image: "brookieM&M.png" },
+  { id: "mm-blondie", name: "M&M Blondie", price: 5, image: "blondieM&M.png" },
 ];
 
 export const business = {
