@@ -9,7 +9,7 @@ export const products = [
   { id: "chocolate-chip-cookie", name: "Chocolate Chip Cookie", price: 5, image: "Chocolate Chip Cookie.png" },
   { id: "chip-white-cookie", name: "Chip White Cookie", price: 5, image: "Chip White Cookie.png" },
   { id: "birthday-blondie", name: "Birthday Blondie", price: 5, image: "Birthday Blondie.png" },
-  { id: "mm-brownie", name: "M&M Brownie", price: 5, image: "brownieChocoM&M.png" },
+  { id: "mm-brownie", name: "M&M Brownie", price: 5, image: "brownieChocoM&M_1.png" },
   { id: "mm-brookie", name: "M&M Brookie", price: 5, image: "brookieM&M.png" },
   { id: "mm-blondie", name: "M&M Blondie", price: 5, image: "blondieM&M.png" },
 ];
