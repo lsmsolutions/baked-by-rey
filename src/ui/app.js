@@ -5,9 +5,13 @@ import { buildWhatsAppUrl } from "../infrastructure/whatsapp.js";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: business.currency });
 const saved = loadCart();
+const productIds = new Set(products.map((product) => product.id));
+const availableSavedItems = Object.fromEntries(
+  Object.entries(saved?.items ?? {}).filter(([productId]) => productIds.has(productId)),
+);
 let cart;
 try {
-  cart = createCart(saved?.capacity, saved?.items);
+  cart = createCart(saved?.capacity, availableSavedItems);
 } catch {
   cart = createCart(6);
 }
