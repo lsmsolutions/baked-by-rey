@@ -89,6 +89,7 @@ img { display: block; max-width: 100%; }
 .contact-action span { color: var(--caramel); }
 .contact-action-primary { color: white; background: #177e45; border-color: #177e45; }
 .contact-action-primary span { color: white; }
+.contact-action-email { flex-basis: 100%; width: max-content; }
 
 footer { padding: 42px clamp(20px, 5vw, 72px) 28px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; color: #e9ddd3; background: #1c0e09; }
 .wordmark-footer { color: white; }
@@ -156,6 +157,7 @@ footer a { color: white; font-weight: 700; text-decoration: none; }
   .contact-copy h2 { margin-bottom: 14px; font-size: .72rem; }
   .contact-actions { display: grid; }
   .contact-action { min-height: 43px; padding: 10px 14px; font-size: .78rem; }
+  .contact-action-email { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
