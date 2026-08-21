@@ -1,6 +1,6 @@
 # Baked by Rey
 
-Static, mobile-first product catalog and build-a-box ordering experience for GitHub Pages.
+Static, mobile-first product catalog and build-a-box ordering experience published at [bakedbyrey.com](https://bakedbyrey.com/).
 
 ## Run locally
 
@@ -23,3 +23,7 @@ Then open `http://localhost:8080`.
 ## GitHub Pages
 
 This project has no build step. Publish from the repository root through **Settings → Pages → Deploy from a branch**.
+
+The custom domain is configured through the root `CNAME` file and GoDaddy DNS. Both `bakedbyrey.com` and `www.bakedbyrey.com` point to GitHub Pages, with HTTPS enforced.
+
+The printable and shareable QR files in `assets/qr/` open `https://bakedbyrey.com/`.
