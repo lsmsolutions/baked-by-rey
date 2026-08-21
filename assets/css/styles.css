@@ -89,7 +89,7 @@ img { display: block; max-width: 100%; }
 .contact-action span { color: var(--caramel); }
 .contact-action-primary { color: white; background: #177e45; border-color: #177e45; }
 .contact-action-primary span { color: white; }
-.contact-action-email { flex-basis: 100%; width: max-content; }
+.contact-action-email { width: max-content; }
 
 footer { padding: 42px clamp(20px, 5vw, 72px) 28px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 30px; color: #e9ddd3; background: #1c0e09; }
 .wordmark-footer { color: white; }
